@@ -1,0 +1,192 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ------------------------------------------------------------------ */
+/*  Brand: Knowledge Bridge — Navy + Gold + Orange                    */
+/*  Source palette extracted from knowledge-bridge.co.jp              */
+/* ------------------------------------------------------------------ */
+
+:root {
+  /* Brand — KB */
+  --navy:         #1A3A6C;   /* メインの紺 */
+  --navy-dark:    #0D202C;   /* ダークネイビー（サイドバー深部） */
+  --navy-soft:    #2A4D80;   /* 紺ソフト */
+  --navy-tint:    #3A5F90;   /* 紺アクセント */
+  --gold:         #D7AA3B;   /* ゴールド（KBのアクセント） */
+  --gold-soft:    #F3E5B5;
+  --gold-deep:    #B68A1F;
+  --orange:       #E87142;   /* オレンジ（CTA・強調） */
+  --orange-soft:  #FBE2D2;
+  --orange-dark:  #C95820;
+  --orange-light: #F1A076;
+
+  /* Surfaces */
+  --paper:        #FFFFFF;
+  --paper-warm:   #F6F8FB;
+  --surface:      #ECF0F5;
+  --surface-2:    #D8DFE8;
+
+  /* Ink hierarchy — KBに合わせて少し濃いめに */
+  --ink:          #0F1B2D;
+  --ink-soft:     #2A3548;
+  --ink-muted:    #525D72;     /* 旧 #64748B より濃く（可読性UP） */
+  --ink-faint:    #828B9C;     /* 旧 #94A3B8 より濃く */
+
+  /* Hairlines */
+  --rule:         #DCE2EC;
+  --rule-strong:  #B8C2D1;
+
+  /* Signal colors（データ表示用、ややKBトーン寄せ） */
+  --blue:         #1A3A6C;
+  --blue-soft:    #E4ECF8;
+  --blue-deep:    #0D2452;
+  --red:          #D65040;     /* KBの朱色寄せ */
+  --red-soft:     #FCEAE6;
+  --red-deep:     #A33020;
+  --green:        #2F8F4F;
+  --green-soft:   #E4F4EA;
+  --green-deep:   #1F6A38;
+  --amber:        #D7AA3B;     /* KBゴールドと統一 */
+  --amber-soft:   #FAF2D8;
+  --amber-deep:   #B68A1F;
+  --purple:       #7C3AED;
+  --purple-soft:  #F5F3FF;
+
+  /* shadcn / tailwind tokens */
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--navy);
+  --primary-foreground: #FFFFFF;
+  --secondary: var(--surface);
+  --secondary-foreground: var(--ink);
+  --muted: var(--surface);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--orange);
+  --accent-foreground: #FFFFFF;
+  --destructive: var(--red);
+  --border: var(--rule);
+  --input: var(--rule);
+  --ring: var(--orange);
+  --chart-1: var(--navy);
+  --chart-2: var(--orange);
+  --chart-3: var(--gold);
+  --chart-4: var(--green);
+  --chart-5: var(--purple);
+  --radius: 0.5rem;
+  --sidebar: var(--navy-dark);
+  --sidebar-foreground: #E2E8F0;
+  --sidebar-primary: var(--orange);
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: var(--navy);
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: #050D17;
+  --sidebar-ring: var(--gold);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 8px);
+
+  --font-sans: var(--font-sans), var(--font-jp), system-ui, -apple-system, "Segoe UI", "Helvetica Neue", sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, "Cascadia Mono", monospace;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+    outline-color: color-mix(in oklab, var(--ring) 40%, transparent);
+  }
+  html, body {
+    background-color: var(--paper-warm);
+    color: var(--ink-soft);
+  }
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "palt" 1, "calt" 1, "kern" 1;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .num, .tabular {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1, "cv11" 1;
+    letter-spacing: -0.01em;
+  }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .rule-top { border-top: 1px solid var(--rule); }
+  .rule-bottom { border-bottom: 1px solid var(--rule); }
+
+  /* Brand helpers */
+  .text-navy   { color: var(--navy); }
+  .text-orange { color: var(--orange); }
+  .text-gold   { color: var(--gold-deep); }
+  .bg-navy     { background-color: var(--navy); }
+  .bg-orange   { background-color: var(--orange); }
+  .bg-gold     { background-color: var(--gold); }
+
+  /* Signal helpers */
+  .text-red   { color: var(--red); }
+  .text-green { color: var(--green); }
+  .text-blue  { color: var(--blue); }
+  .text-amber { color: var(--amber-deep); }
+  .text-ink { color: var(--ink); }
+  .text-ink-soft { color: var(--ink-soft); }
+  .text-ink-muted { color: var(--ink-muted); }
+  .text-ink-faint { color: var(--ink-faint); }
+  .bg-paper { background-color: var(--paper); }
+  .bg-paper-warm { background-color: var(--paper-warm); }
+  .bg-surface { background-color: var(--surface); }
+  .bg-red-soft { background-color: var(--red-soft); }
+  .bg-green-soft { background-color: var(--green-soft); }
+  .bg-blue-soft { background-color: var(--blue-soft); }
+  .bg-amber-soft { background-color: var(--amber-soft); }
+
+  .text-vermilion { color: var(--red); }
+  .text-moss { color: var(--green); }
+  .text-matcha { color: var(--green-deep); }
+}
